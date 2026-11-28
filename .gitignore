@@ -1,0 +1,9 @@
+# secrets — never commit
+.env
+
+# build output
+/bin/
+
+# go
+*.test
+*.out

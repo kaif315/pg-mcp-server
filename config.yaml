@@ -1,0 +1,56 @@
+# pg-mcp-server configuration.
+#
+# Convention: each value under `database` and `server` is the
+# NAME of an environment variable. The real values are supplied by .env
+# (see .env.example). Values under `rules` are literal policy — safe to commit.
+
+database:
+  host: DB_HOST
+  port: DB_PORT
+  username: DB_USERNAME
+  password: DB_PASSWORD
+  db: DB_NAME
+  sslmode: DB_SSLMODE
+
+server:
+  max_rows: MAX_ROWS
+  statement_timeout_ms: STATEMENT_TIMEOUT_MS
+
+rules:
+  tables:
+    # allowlist = only tables in `allow` are queryable (default-deny).
+    # allow_all = every table except `deny` (system catalogs always denied).
+    policy: allow_all
+    allow: []
+    deny: []
+  columns:
+    # mask  = PII column values are replaced with mask_value.
+    # block = any query touching a PII column is rejected.
+    policy: mask
+    block_in_filters: true
+    mask_value: "***REDACTED***"
+    # Bare names match a column in ANY table; "table.column" scopes to one.
+    pii:
+      - name
+      - customer_name
+      - first_name
+      - last_name
+      - full_name
+      - email
+      - mobile
+      - phone
+      - contact
+      - address
+      - address1
+      - address2
+      - pincode
+      - pin_code
+      - pan
+      - gst
+      - gstin
+      - aadhaar
+      - aadhar
+      - dob
+      - date_of_birth
+      - password
+      - passwd
